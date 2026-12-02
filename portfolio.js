@@ -230,32 +230,6 @@ function renderProfile() {
     element('p', 'profile-period', t(period)),
   );
 
-  const experience = profile.experience.map((entry) => {
-    const item = element('li', 'experience-item');
-    const header = element('div', 'experience-heading');
-    const identity = element('div');
-    identity.append(element('h3', '', t(entry.title)), element('p', 'profile-entry-meta', t(entry.organization)));
-    header.append(identity, element('p', 'profile-period', t(entry.period)));
-    item.append(header, element('p', 'experience-note', t(entry.note)));
-    return item;
-  });
-  document.querySelector('[data-profile-experience]').replaceChildren(...experience);
-
-  const skills = profile.skills.map(({ label, items, list, evidence }) => {
-    const group = element('div');
-    group.append(element('h3', '', t(label)));
-    if (list) {
-      const ul = element('ul', 'skill-list');
-      for (const item of items) ul.append(element('li', '', t(item)));
-      group.append(ul);
-    } else {
-      group.append(techList(items));
-    }
-    if (evidence) group.append(element('p', 'skill-evidence', t(evidence)));
-    return group;
-  });
-  document.querySelector('[data-profile-skills]').replaceChildren(...skills);
-
   const certificates = profile.certificates.map((entry) => {
     const row = element('article', 'certificate');
     row.append(

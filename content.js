@@ -17,8 +17,8 @@ export const copy = {
 export const meta = {
   title: pair('Hatice Özateş · Bilgisayar mühendisliği ve ürün portföyü', 'Hatice Özateş · Computer engineering and product portfolio'),
   description: pair(
-    'Hatice Özateş · Son sınıf bilgisayar mühendisliği öğrencisi. Web, mobil ve veri odaklı projeler; hedef: ürün yönetimi. Şubat 2027’den itibaren staj fırsatlarına açık.',
-    'Hatice Özateş · Final-year computer engineering student. Web, mobile and data-driven projects; goal: product management. Open to internships from February 2027.',
+    'Hatice Özateş · Son sınıf bilgisayar mühendisliği öğrencisi. Web, mobil ve veri odaklı projeler; hedef: ürün yönetimi.',
+    'Hatice Özateş · Final-year computer engineering student. Web, mobile and data-driven projects; goal: product management.',
   ),
 };
 

@@ -84,8 +84,6 @@ h1 { margin-top: .24rem; font-size: clamp(2.15rem, 4.1vw, 3.25rem); letter-spaci
 .role { margin-top: .45rem; font-size: 1rem; font-weight: 800; }
 .bio { margin-top: .62rem; max-width: 67ch; color: var(--body); }
 .profile { display: grid; gap: .65rem; justify-items: start; padding-inline-start: .95rem; border-inline-start: 2px solid var(--line-strong); }
-.availability { display: flex; align-items: center; gap: .5rem; color: var(--success); font-weight: 800; font-size: .875rem; }
-.availability::before { content: ''; flex: 0 0 7px; height: 7px; border-radius: 50%; background: var(--success); }
 .profile-links { flex-wrap: wrap; gap: .4rem; }
 .action, .icon-button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface); color: var(--ink); font-size: .875rem; font-weight: 800; }
 .action { padding: .45rem .65rem; white-space: nowrap; }
@@ -149,18 +147,6 @@ h1 { margin-top: .24rem; font-size: clamp(2.15rem, 4.1vw, 3.25rem); letter-spaci
 .education-panel, .certificates-panel, .contact-panel { padding-inline-start: clamp(7px, 3vw, 29px); }
 .profile-entry-meta { margin-top: .17rem; }
 .profile-panel .profile-period { color: var(--muted); font-size: .875rem; font-weight: 750; margin-top: .25rem; }
-.experience-panel { grid-column: 1 / -1; }
-.experience-list { list-style: none; padding: 0; }
-.experience-item { padding: .7rem 0; border-top: 1px solid var(--line); }
-.experience-item:first-child { padding-top: .15rem; border: 0; }
-.experience-item:last-child { padding-bottom: 0; }
-.experience-heading { display: flex; justify-content: space-between; align-items: baseline; gap: .3rem 1rem; flex-wrap: wrap; }
-.experience-note { margin-top: .37rem; }
-.skill-groups { display: grid; gap: .7rem; }
-.skill-groups .technologies { margin-top: .3rem; }
-.skill-list { margin-top: .3rem; padding-left: 1.1rem; color: var(--body); }
-.skill-list li + li { margin-top: .15rem; }
-.skill-evidence { margin-top: .3rem; color: var(--muted); font-size: .875rem; }
 .section-body { display: grid; gap: .45rem; }
 .profile-panel-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .64rem; }
 
@@ -209,9 +195,6 @@ dialog::backdrop { background: #26191499; }
   .detail-body .gallery { position: sticky; top: 0; }
   .profile-sections { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 1.6rem; }
   .about-panel { grid-column: span 2; }
-  .skills-panel { grid-column: 1 / -1; }
-  .skill-groups { display: block; columns: 2; column-gap: 2.2rem; }
-  .skill-groups > div { break-inside: avoid; margin-bottom: .75rem; }
   .certificates-panel, .cv-panel, .contact-panel { padding-inline-start: .1rem; }
 }
 @media (max-width: 800px) {
@@ -246,5 +229,5 @@ dialog::backdrop { background: #26191499; }
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
 @media (max-width: 800px) {
-  .skills-panel, .contact-panel { grid-column: 1 / -1; }
+  .contact-panel { grid-column: 1 / -1; }
 }
