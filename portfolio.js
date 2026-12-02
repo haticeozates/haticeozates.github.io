@@ -1,6 +1,6 @@
-import { copy, meta, projectsForPage } from './content.js';
-import { profile } from './profile-data.js';
-import { preferences } from './preferences.js';
+import { copy, meta, projectsForPage } from './content.js?v=20261203a';
+import { profile } from './profile-data.js?v=20261203a';
+import { preferences } from './preferences.js?v=20261203a';
 
 const projects = await projectsForPage();
 
@@ -113,31 +113,21 @@ function renderDetails() {
   state.className = `status ${project.completed ? 'complete' : 'ongoing'}`;
   state.textContent = status(project);
 
-  const parts = [section(copy.purpose, element('p', 'purpose-text', t(project.purpose)))];
-  if (project.features?.length) {
+  const bulletList = (items) => {
     const list = element('ul', 'features');
-    for (const feature of project.features) list.append(element('li', '', t(feature)));
-    parts.push(section(project.featuresLabel ?? copy.features, list));
-  }
+    for (const item of items) list.append(element('li', '', t(item)));
+    return list;
+  };
+  const parts = [section(copy.about, element('p', 'purpose-text', t(project.about)))];
+  if (project.features?.length) parts.push(section(copy.features, bulletList(project.features)));
   if (project.process) {
     const steps = element('ol', 'process-steps');
     for (const stepLabel of project.process.steps) steps.append(element('li', '', t(stepLabel)));
     parts.push(section(project.process.label, steps));
   }
-  for (const { title, text, items, tech } of project.context ?? []) {
-    const body = element('div', 'section-body');
-    if (text) body.append(element('p', '', t(text)));
-    if (items?.length) {
-      const list = element('ul', 'features');
-      for (const item of items) list.append(element('li', '', t(item)));
-      body.append(list);
-    }
-    if (tech && project.technologies?.length) body.append(techList(project.technologies));
-    parts.push(section(title, body));
-  }
-  if (project.technologies?.length && !project.context) {
-    parts.push(section(copy.technology, techList(project.technologies)));
-  }
+  if (project.decisions?.length) parts.push(section(copy.decisions, bulletList(project.decisions)));
+  if (project.technologies?.length) parts.push(section(copy.technology, techList(project.technologies)));
+  if (project.credits) parts.push(section(copy.credits, element('p', 'credits-text', t(project.credits))));
   if (project.github || project.demo) {
     const links = element('div', 'detail-links');
     for (const [label, url, className] of [
@@ -152,6 +142,11 @@ function renderDetails() {
       links.append(link);
     }
     parts.push(links);
+  }
+  if (project.technical?.length) {
+    const box = element('details', 'technical-details');
+    box.append(element('summary', '', t(copy.technical)), bulletList(project.technical));
+    parts.push(box);
   }
   byId('project-details').replaceChildren(...parts);
   gallery.hidden = !project.shots.length;
@@ -221,10 +216,11 @@ function openZoom(opener) {
 }
 
 function renderProfile() {
-  document.querySelector('[data-profile-about]').textContent = t(profile.about);
+  const about = document.querySelector('[data-profile-about]');
+  if (about) about.textContent = t(profile.about);
 
   const { institution, program, period } = profile.education;
-  document.querySelector('[data-profile-education]').replaceChildren(
+  document.querySelector('[data-profile-education]')?.replaceChildren(
     element('h3', '', t(institution)),
     element('p', 'profile-entry-meta', t(program)),
     element('p', 'profile-period', t(period)),
@@ -239,7 +235,7 @@ function renderProfile() {
     );
     return row;
   });
-  document.querySelector('[data-profile-certificates]').replaceChildren(...certificates);
+  document.querySelector('[data-profile-certificates]')?.replaceChildren(...certificates);
 }
 
 function renderMeta() {

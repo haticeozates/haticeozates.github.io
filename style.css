@@ -179,6 +179,11 @@ dialog::backdrop { background: #26191499; }
 .detail-section h3 { margin-bottom: .33rem; color: var(--ink); font-size: 1rem; font-weight: 850; }
 .features { padding-left: 1.15rem; }
 .features li + li { margin-top: .2rem; }
+.technical-details { border-top: 1px solid var(--line); padding-top: .65rem; }
+.technical-details summary { cursor: pointer; color: var(--ink); font-size: 1rem; font-weight: 850; padding-block: .1rem; }
+.technical-details summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.technical-details .features { margin-top: .5rem; font-size: .93rem; }
+.technical-details .features li + li { margin-top: .4rem; }
 .detail-links { display: flex; flex-wrap: wrap; gap: .45rem; }
 .zoom-dialog { width: 1200px; max-width: calc(100% - 24px); max-height: calc(100dvh - 24px); overflow: hidden; }
 .zoom-dialog::backdrop { background: #211710db; }
