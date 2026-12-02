@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Hatice Özateş · Son sınıf bilgisayar mühendisliği öğrencisi. Web, mobil ve veri odaklı projeler; hedef: ürün yönetimi. Şubat 2027'den itibaren staj fırsatlarına açık.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Hatice Özateş · Bilgisayar mühendisliği ve ürün portföyü">
+  <meta property="og:description" content="Hatice Özateş · Son sınıf bilgisayar mühendisliği öğrencisi. Web, mobil ve veri odaklı projeler; hedef: ürün yönetimi. Şubat 2027'den itibaren staj fırsatlarına açık.">
+  <meta property="og:locale" content="tr_TR">
+  <meta name="theme-color" content="#f9f6ef">
+  <title>Hatice Özateş · Bilgisayar mühendisliği ve ürün portföyü</title>
+  <script src="theme-start.js"></script>
+  <link rel="icon" href="mark.png" type="image/png">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="portfolio.js"></script>
+</head>
+<body>
+  <a href="#main" class="skip" data-en="Skip to content">İçeriğe geç</a>
+  <header class="page-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#main" aria-label="Hatice Özateş">
+        <span class="mark" aria-hidden="true">HÖ</span>
+        <span class="brand-name">Hatice Özateş</span>
+      </a>
+      <nav class="header-nav" aria-label="Ana gezinme" data-en-label="Main navigation">
+        <a href="#projects" data-en="Projects">Projeler</a>
+        <a class="nav-extra" href="#about" data-en="About">Hakkımda</a>
+        <a class="nav-extra" href="#contact" data-en="Contact">İletişim</a>
+        <div class="language" role="group" aria-label="Dil" data-en-label="Language">
+          <button type="button" data-language="tr" lang="tr" aria-label="Türkçe" aria-pressed="true">TR</button>
+          <button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+        </div>
+        <button type="button" class="theme-toggle icon-button" id="theme-toggle" aria-label="Koyu tema" aria-pressed="false">
+          <span class="theme-icon" aria-hidden="true"></span>
+        </button>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <section class="intro" aria-labelledby="name">
+      <div>
+        <p class="eyebrow" lang="en">Software &amp; Product</p>
+        <h1 id="name">Hatice Özateş</h1>
+        <p class="role" data-en="Final-year computer engineering student">Son sınıf bilgisayar mühendisliği öğrencisi</p>
+        <p class="bio" data-en="I build web, mobile and data-driven solutions, from defining the user problem to product decisions and verification. My goal is to build on this technical foundation in product management.">Web, mobil ve veri odaklı çözümleri; kullanıcı sorununu tanımlamaktan ürün kararlarına ve doğrulamaya kadar geliştiriyorum. Hedefim, bu teknik temeli ürün yönetimi alanında değerlendirmek.</p>
+      </div>
+      <div class="profile">
+        <p class="availability" data-en="Open to internships from February 2027">Şubat 2027’den itibaren staj fırsatlarına açık</p>
+        <div class="profile-links">
+          <a class="action" href="https://github.com/haticeozates">GitHub</a>
+          <a class="action" href="https://tr.linkedin.com/in/haticeozates">LinkedIn</a>
+          <a class="action" href="Hatice-Ozates-CV.pdf" target="_blank" rel="noopener noreferrer" data-en-label="Open CV (PDF)" aria-label="CV PDF’ini aç">CV</a>
+        </div>
+      </div>
+    </section>
+    <section id="projects" aria-labelledby="projects-title">
+      <h2 class="section-title" id="projects-title" data-en="Selected projects">Seçili projeler</h2>
+      <div class="projects-grid" id="project-cards"></div>
+    </section>
+    <div class="profile-sections">
+      <section class="profile-panel about-panel" id="about" aria-labelledby="about-title">
+        <h2 id="about-title" data-en="About me">Hakkımda</h2>
+        <p data-profile-about></p>
+      </section>
+      <section class="profile-panel education-panel" id="education" aria-labelledby="education-title">
+        <h2 id="education-title" data-en="Education">Eğitim</h2>
+        <div data-profile-education></div>
+      </section>
+      <section class="profile-panel experience-panel" id="experience" aria-labelledby="experience-title">
+        <h2 id="experience-title" data-en="Experience and representation">Deneyim ve temsilcilik</h2>
+        <ul class="experience-list" data-profile-experience></ul>
+      </section>
+      <section class="profile-panel skills-panel" id="skills" aria-labelledby="skills-title">
+        <h2 id="skills-title" data-en="Skills">Yetkinlikler</h2>
+        <div class="skill-groups" data-profile-skills></div>
+      </section>
+      <section class="profile-panel certificates-panel" id="certificates" aria-labelledby="certificates-title">
+        <h2 id="certificates-title" data-en="Certificates">Sertifikalar</h2>
+        <div data-profile-certificates></div>
+      </section>
+      <section class="profile-panel cv-panel" id="cv" aria-labelledby="cv-title">
+        <h2 id="cv-title">CV</h2>
+        <p data-en="My education, experience and project work in one place.">Eğitim, deneyim ve proje çalışmalarımın özeti.</p>
+        <div class="profile-panel-actions">
+          <a href="Hatice-Ozates-CV.pdf" class="action primary" target="_blank" rel="noopener noreferrer" data-en="Open CV (PDF)">CV’yi aç (PDF)</a>
+          <a href="https://tr.linkedin.com/in/haticeozates" class="action">LinkedIn</a>
+        </div>
+      </section>
+      <section class="profile-panel contact-panel" id="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title" data-en="Contact">İletişim</h2>
+        <p data-en="For internships from February 2027 and conversations about software or product development, you can reach me on LinkedIn.">Şubat 2027’den itibaren staj fırsatları ya da yazılım ve ürün geliştirme üzerine konuşmak için LinkedIn’den bana ulaşabilirsiniz.</p>
+        <div class="profile-panel-actions">
+          <a href="https://tr.linkedin.com/in/haticeozates" class="action primary" data-en="Connect on LinkedIn">LinkedIn’den ulaş</a>
+        </div>
+      </section>
+    </div>
+  </main>
+  <dialog id="project-dialog" class="detail-dialog" aria-labelledby="detail-title">
+    <div class="detail-layout">
+      <header class="dialog-header">
+        <div>
+          <p id="detail-category" class="category"></p>
+          <h2 id="detail-title"></h2>
+          <span id="detail-status" class="status"></span>
+        </div>
+        <form method="dialog">
+          <button type="submit" class="icon-button close-button" aria-label="Kapat" data-en-label="Close" autofocus>
+            <span class="close-icon" aria-hidden="true"></span>
+          </button>
+        </form>
+      </header>
+      <div class="detail-scroll">
+        <div id="detail-body" class="detail-body">
+          <section id="gallery" class="gallery" aria-label="Proje galerisi" data-en-label="Project gallery">
+            <p class="gallery-note category" id="gallery-note" hidden></p>
+            <figure class="shot">
+              <button type="button" class="shot-stage" id="enlarge-trigger" aria-label="Görseli büyüt" data-en-label="Enlarge image">
+                <img id="gallery-image" draggable="false" alt="">
+              </button>
+              <video id="gallery-video" class="shot-video" controls muted playsinline preload="none" hidden></video>
+              <figcaption class="gallery-caption">
+                <p id="shot-caption" aria-live="polite"></p>
+                <button type="button" id="enlarge-caption" class="action" data-en="Enlarge image">Görseli büyüt</button>
+              </figcaption>
+            </figure>
+            <div class="gallery-controls">
+              <button type="button" class="icon-button" id="previous" aria-label="Önceki görsel" data-en-label="Previous image"><span class="chevron left" aria-hidden="true"></span></button>
+              <output id="shot-count" aria-live="polite"></output>
+              <button type="button" class="icon-button" id="next" aria-label="Sonraki görsel" data-en-label="Next image"><span class="chevron" aria-hidden="true"></span></button>
+            </div>
+          </section>
+          <div class="details" id="project-details"></div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="zoom-dialog" class="zoom-dialog" aria-labelledby="zoom-title">
+    <header class="dialog-header zoom-header">
+      <h2 id="zoom-title"></h2>
+      <div class="zoom-actions">
+        <button class="action" id="zoom-size" type="button" aria-pressed="false"></button>
+        <form method="dialog">
+          <button type="submit" class="icon-button close-button" aria-label="Kapat" data-en-label="Close" autofocus>
+            <span class="close-icon" aria-hidden="true"></span>
+          </button>
+        </form>
+      </div>
+    </header>
+    <div class="zoom-stage" tabindex="0" role="region" aria-label="Büyütülmüş görsel" data-en-label="Enlarged image">
+      <img id="zoom-image" alt="">
+    </div>
+  </dialog>
+</body>
+</html>
