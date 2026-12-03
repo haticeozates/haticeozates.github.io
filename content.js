@@ -214,7 +214,7 @@ export const projects = [
     demo: 'https://maison-atelier-kohl.vercel.app/',
     shots: [
       shot('maison-cover', 'Ana sayfa: “Konsept proje · Kurgusal marka” etiketi ve sipariş planlama girişi', 'Home page: the “Concept project · Fictional brand” badge and the order-planning entry'),
-      shot('maison-catalog', 'Ürün kataloğu: kategori filtreleri ve 40 ürünlük liste', 'Product catalogue: category filters and the 40-product list'),
+      shot('maison-catalog', 'Ürün kataloğu: kategori filtreleri ve ilk ürün kartları (40 ürünlük liste)', 'Product catalogue: category filters and the first product cards (40-product list)'),
       shot('maison-product', 'Ürün detayı: yalnızca kendi görseli ve fiyatsız açıklaması', 'Product detail: its own image only and a price-free description'),
       shot('maison-order-demo', 'Sipariş planlayıcı sonucu: yazdırılabilir demo özeti, “gönderilmedi” bildirimi', 'Order planner result: a printable demo summary with a “nothing was sent” notice'),
       shot('maison-corporate-demo', 'Kurumsal talep sonucu: demo numarası ve cihazda saklandığı bilgisi', 'Corporate request result: the demo number and a note that it is stored on the device'),
