@@ -1,4 +1,4 @@
-import { copy, meta, projectsForPage } from './content.js?v=20261205a';
+import { copy, meta, projectsForPage } from './content.js?v=20261205b';
 import { profile } from './profile-data.js?v=20261203a';
 import { preferences } from './preferences.js?v=20261205a';
 
@@ -6,6 +6,13 @@ const projects = await projectsForPage();
 
 const byId = (id) => document.getElementById(id);
 const cards = byId('project-cards');
+const filters = byId('project-filters');
+const filterOptions = [
+  { id: 'all', label: copy.filterAll },
+  { id: 'data-ai', label: copy.filterData },
+  { id: 'other', label: copy.filterOther },
+];
+let selectedFilter = 'all';
 const detail = byId('project-dialog');
 const zoom = byId('zoom-dialog');
 const gallery = byId('gallery');
@@ -46,8 +53,42 @@ function techList(technologies) {
   return list;
 }
 
+function matchesFilter(entry, filter) {
+  return filter === 'all' || (filter === 'data-ai' ? entry.focus === 'data-ai' : entry.focus !== 'data-ai');
+}
+
+function renderFilters() {
+  filters.setAttribute('aria-label', t(copy.filterLabel));
+  for (const option of filterOptions) {
+    let button = filters.querySelector(`[data-filter="${option.id}"]`);
+    if (!button) {
+      button = element('button', 'project-filter');
+      button.type = 'button';
+      button.dataset.filter = option.id;
+      button.addEventListener('click', () => {
+        selectedFilter = option.id;
+        renderFilters();
+        renderCards();
+      });
+      filters.append(button);
+    }
+    const count = projects.filter((entry) => matchesFilter(entry, option.id)).length;
+    button.textContent = `${t(option.label)} (${count})`;
+    button.setAttribute('aria-pressed', String(selectedFilter === option.id));
+  }
+}
+
+function projectURL(entry) {
+  const url = new URL(location.pathname, location.origin);
+  url.searchParams.set('lang', language);
+  url.searchParams.set('project', entry.id);
+  return url;
+}
+
 function renderCards() {
-  const nodes = projects.flatMap((entry) => {
+  const visible = projects.filter((entry) => matchesFilter(entry, selectedFilter));
+  byId('filter-result').textContent = `${visible.length} ${t(copy.filterResult)}`;
+  const nodes = visible.flatMap((entry) => {
     const card = element('article', `project-card ${entry.id}`);
     if (entry.shots.length) {
       const cover = element('div', 'cover');
@@ -71,14 +112,19 @@ function renderCards() {
     const meta = element('div', 'card-meta');
     meta.append(element('p', 'category', t(entry.category)), element('span', `status ${entry.completed ? 'complete' : 'ongoing'}`, status(entry)));
     const heading = element('h3', 'card-title');
-    const trigger = element('button', 'card-trigger', entry.displayTitle ? t(entry.displayTitle) : entry.title);
-    trigger.type = 'button';
+    const trigger = element('a', 'card-trigger', entry.displayTitle ? t(entry.displayTitle) : entry.title);
+    trigger.href = projectURL(entry).href;
+    trigger.dataset.project = entry.id;
     trigger.setAttribute('aria-haspopup', 'dialog');
-    trigger.addEventListener('click', () => openProject(entry, trigger));
+    trigger.addEventListener('click', (event) => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      openProject(entry, trigger);
+    });
     heading.append(trigger);
 
     const footer = element('div', 'card-footer');
-    if (entry.technologies) footer.append(techList(entry.technologies.slice(0, 3)));
+    if (entry.technologies) footer.append(techList(entry.cardTechnologies ?? entry.technologies.slice(0, 3)));
     footer.append(element('span', 'card-action', t(copy.detail)));
     content.append(meta, heading, element('p', 'summary', t(entry.summary)));
     if (entry.galleryNote) content.append(element('p', 'card-gallery-note category', t(entry.galleryNote)));
@@ -91,7 +137,7 @@ function renderCards() {
     }
     content.append(footer);
     card.append(content);
-    if (!entry.groupLabel) return [card];
+    if (!entry.groupLabel || selectedFilter !== 'all') return [card];
     return [element('h3', 'group-label', t(entry.groupLabel)), card];
   });
   cards.replaceChildren(...nodes);
@@ -143,6 +189,30 @@ function renderDetails() {
     }
     parts.push(links);
   }
+  const share = element('div', 'project-share');
+  const shareButton = element('button', 'action', t(copy.share));
+  shareButton.type = 'button';
+  const shareStatus = element('p', 'share-status');
+  shareStatus.setAttribute('role', 'status');
+  const shareInput = element('input', 'share-input');
+  shareInput.type = 'url';
+  shareInput.readOnly = true;
+  shareInput.hidden = true;
+  shareInput.value = projectURL(project).href;
+  shareInput.setAttribute('aria-label', t(copy.share));
+  shareButton.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(shareInput.value);
+      shareStatus.textContent = t(copy.copied);
+    } catch {
+      shareInput.hidden = false;
+      shareStatus.textContent = t(copy.copyFallback);
+      shareInput.select();
+      shareInput.focus();
+    }
+  });
+  share.append(shareButton, shareStatus, shareInput);
+  parts.push(share);
   if (project.technical?.length) {
     const box = element('details', 'technical-details');
     box.append(element('summary', '', t(copy.technical)), bulletList(project.technical));
@@ -195,6 +265,10 @@ function openProject(entry, opener) {
   renderDetails();
   detail.showModal();
   detailScroll.scrollTop = 0;
+  const url = new URL(location.href);
+  url.searchParams.set('lang', language);
+  url.searchParams.set('project', entry.id);
+  history.replaceState(null, '', url);
 }
 
 function setZoom(original) {
@@ -250,6 +324,7 @@ function renderMeta() {
 preferences((next) => {
   language = next;
   renderMeta();
+  renderFilters();
   renderCards();
   renderProfile();
 });
@@ -291,5 +366,13 @@ zoom.addEventListener('close', () => zoomOpener?.focus({ preventScroll: true }))
 detail.addEventListener('close', () => {
   pointer = null;
   stopVideo();
+  const url = new URL(location.href);
+  url.searchParams.delete('project');
+  history.replaceState(null, '', url);
   projectOpener?.focus({ preventScroll: true });
+  project = null;
 });
+
+const requestedProject = new URLSearchParams(location.search).get('project');
+const entry = projects.find((candidate) => candidate.id === requestedProject);
+if (entry) openProject(entry, cards.querySelector(`[data-project="${entry.id}"]`));
