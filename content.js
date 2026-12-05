@@ -14,6 +14,14 @@ export const copy = {
   original: pair('Orijinal boyut', 'Original size'),
   fit: pair('Ekrana sığdır', 'Fit to screen'),
   video: pair('Video', 'Video'),
+  filterLabel: pair('Proje türleri', 'Project types'),
+  filterAll: pair('Tümü', 'All projects'),
+  filterData: pair('Veri ve yapay zekâ', 'Data & AI'),
+  filterOther: pair('Diğer uygulamalar', 'Other applications'),
+  filterResult: pair('proje gösteriliyor', 'projects shown'),
+  share: pair('Proje bağlantısını kopyala', 'Copy project link'),
+  copied: pair('Bağlantı kopyalandı.', 'Link copied.'),
+  copyFallback: pair('Bağlantıyı seçip kopyalayabilirsin.', 'Select and copy the link.'),
 };
 
 // Page title and descriptions follow the selected language.
@@ -66,13 +74,15 @@ export const projects = [
   },
   {
     id: 'stajasistan',
+    focus: 'data-ai',
+    cardTechnologies: ['Python', 'RAG', 'BM25'],
     groupLabel: pair('Seçili uygulamalar', 'Selected applications'),
     coverCompanion: 5,
     title: 'StajAsistan 2.0',
     category: pair('Yapay zekâ · Yerel soru-cevap asistanı', 'AI · Local Q&A assistant'),
     completed: true,
     status: pair('Tamamlandı · Staj projesi', 'Completed · Internship project'),
-    summary: pair('Tekrar eden soruları kaynaklara dayalı yanıtlayan, gizlilik ve insan onayı odaklı yapay zekâ asistanı.', 'An AI assistant that answers recurring questions from sources, built around privacy and human approval.'),
+    summary: pair('Metin kaynaklarını ayrıştırıp arayan, tekrar eden sorulara kaynaklı yanıt taslakları hazırlayan, gizlilik ve insan onayı odaklı yerel yapay zekâ asistanı.', 'A local AI assistant that parses and searches text sources, drafts source-based answers to recurring questions, and prioritises privacy and human approval.'),
     about: pair('Microsoft AI Innovators staj programında, yaklaşık 1000 kişilik WhatsApp gruplarında aynı soruların tekrar tekrar sorulduğunu gözlemledim. Yanıtlar uzun yazışmalara dağılıyordu ve yazışmalar kişisel veri içerdiği için bir bulut sohbet botuna verilemezdi. StajAsistan, eğitmen ve koordinatörler için bu soruları kaynak göstererek yanıtlayan yerel bir asistandır. Microsoft’un resmî ürünü değildir; gerçek sohbet arşivleri kullanılmadı, demo sentetik veriyle çalışır.', 'In the Microsoft AI Innovators internship I noticed the same questions being asked again and again in WhatsApp groups of about 1,000 people, with answers scattered across long chats. Because the chats held personal data, they could not go into a cloud chatbot. StajAsistan is a local assistant that answers these questions with sources for the instructors who handle them. It is not an official Microsoft product; no real chat archives were used, and the demo runs on synthetic data.'),
     features: [
       pair('Kaynaklı cevap: yazar türü, tarih ve ilgili alıntı görünür', 'Source-based answers: author type, date and the relevant quote are visible'),
@@ -290,6 +300,8 @@ export const projects = [
   },
   {
     id: 'inventory',
+    focus: 'data-ai',
+    cardTechnologies: ['Python', 'pandas', 'scikit-learn'],
     title: 'Intelligent Inventory',
     category: pair('Bitirme projesi · Veri bilimi ve karar desteği', 'Graduation project · Data science and decision support'),
     completed: false,
@@ -299,7 +311,9 @@ export const projects = [
     process: {
       label: pair('Kavramsal süreç', 'Conceptual workflow'),
       steps: [
+        pair('Veri hazırlama', 'Data preparation'),
         pair('Talep tahmini', 'Demand forecasting'),
+        pair('Tahmin değerlendirme', 'Forecast evaluation'),
         pair('Stok optimizasyonu', 'Inventory optimisation'),
         pair('Karar desteği', 'Decision support'),
       ],
