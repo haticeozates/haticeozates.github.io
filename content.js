@@ -20,8 +20,8 @@ export const copy = {
 export const meta = {
   title: pair('Hatice Özateş · Bilgisayar mühendisliği ve ürün portföyü', 'Hatice Özateş · Computer engineering and product portfolio'),
   description: pair(
-    'Hatice Özateş · Son sınıf bilgisayar mühendisliği öğrencisi. Web, mobil ve veri odaklı projeler; hedef: ürün yönetimi.',
-    'Hatice Özateş · Final-year computer engineering student. Web, mobile and data-driven projects; goal: product management.',
+    'Hatice Özateş · Son sınıf bilgisayar mühendisliği öğrencisi. Yazılım, yapay zekâ, veri ve ürün geliştirme projeleri.',
+    'Hatice Özateş · Final-year computer engineering student. Software, AI, data and product development projects.',
   ),
 };
 
@@ -66,6 +66,7 @@ export const projects = [
   },
   {
     id: 'stajasistan',
+    groupLabel: pair('Seçili uygulamalar', 'Selected applications'),
     coverCompanion: 5,
     title: 'StajAsistan 2.0',
     category: pair('Yapay zekâ · Yerel soru-cevap asistanı', 'AI · Local Q&A assistant'),
@@ -310,5 +311,7 @@ export const projects = [
 
 
 export async function projectsForPage() {
-  return projects;
+  const featuredOrder = ['inventory', 'stajasistan', 'hearmeout', 'aftercare', 'smartrecipe', 'maison', 'tarpets', 'blokza'];
+  const rank = new Map(featuredOrder.map((id, index) => [id, index]));
+  return [...projects].sort((a, b) => (rank.get(a.id) ?? Infinity) - (rank.get(b.id) ?? Infinity));
 }
