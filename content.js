@@ -2,7 +2,6 @@ const pair = (tr, en) => ({ tr, en });
 const shot = (file, tr, en) => ({ src: `media/${file}.webp`, caption: pair(tr, en) });
 
 export const copy = {
-  done: pair('Tamamlandı', 'Complete'),
   ongoing: pair('Geliştirme aşamasında', 'In development'),
   detail: pair('Projeyi incele', 'View project'),
   about: pair('Proje hakkında', 'About the project'),
@@ -81,7 +80,6 @@ export const projects = [
     title: 'StajAsistan 2.0',
     category: pair('Yapay zekâ · Yerel soru-cevap asistanı', 'AI · Local Q&A assistant'),
     completed: true,
-    status: pair('Tamamlandı · Staj projesi', 'Completed · Internship project'),
     summary: pair('Metin kaynaklarını ayrıştırıp arayan, tekrar eden sorulara kaynaklı yanıt taslakları hazırlayan, gizlilik ve insan onayı odaklı yerel yapay zekâ asistanı.', 'A local AI assistant that parses and searches text sources, drafts source-based answers to recurring questions, and prioritises privacy and human approval.'),
     about: pair('Microsoft AI Innovators staj programında, yaklaşık 1000 kişilik WhatsApp gruplarında aynı soruların tekrar tekrar sorulduğunu gözlemledim. Yanıtlar uzun yazışmalara dağılıyordu ve yazışmalar kişisel veri içerdiği için bir bulut sohbet botuna verilemezdi. StajAsistan, eğitmen ve koordinatörler için bu soruları kaynak göstererek yanıtlayan yerel bir asistandır. Microsoft’un resmî ürünü değildir; gerçek sohbet arşivleri kullanılmadı, demo sentetik veriyle çalışır.', 'In the Microsoft AI Innovators internship I noticed the same questions being asked again and again in WhatsApp groups of about 1,000 people, with answers scattered across long chats. Because the chats held personal data, they could not go into a cloud chatbot. StajAsistan is a local assistant that answers these questions with sources for the instructors who handle them. It is not an official Microsoft product; no real chat archives were used, and the demo runs on synthetic data.'),
     features: [
@@ -118,7 +116,7 @@ export const projects = [
   {
     id: 'smartrecipe',
     title: 'Smart Recipe',
-    category: pair('Mobil uygulama · Üniversite projesi', 'Mobile app · University project'),
+    category: pair('Mobil uygulama', 'Mobile app'),
     completed: true,
     summary: pair('Evdeki malzemelerle tarif keşfetmeyi, alışveriş listesi oluşturmayı ve yemek planlamayı kolaylaştıran mobil uygulama.', 'A mobile app that makes it easier to find recipes from what you have at home, build a shopping list and plan meals.'),
     about: pair('“Evde bunlar var, ne pişirsem?” sorusu çoğu zaman birkaç sitede tarif aramaya dönüşür. Smart Recipe, evdeki malzemelerle pişirilebilecek tarifleri bulur, eksikleri alışveriş listesine çevirir ve haftalık yemek planını tek akışta toplar. Üniversite dersi için geliştirilen Flutter uygulaması internet gerektirmez; öneriler kural tabanlıdır, yapay zekâ kullanılmaz.', 'The question “I have these, what can I cook?” usually turns into searching several sites. Smart Recipe finds recipes you can make from what you have, turns the gaps into a shopping list and gathers the weekly meal plan in one flow. Built as a university course project, the Flutter app works offline; its suggestions are rule-based and use no AI.'),
@@ -157,7 +155,7 @@ export const projects = [
     id: 'hearmeout',
     coverCompanion: 6,
     title: 'HearMeOut',
-    category: pair('Web uygulaması · Üniversite projesi', 'Web app · University project'),
+    category: pair('Web uygulaması', 'Web app'),
     completed: true,
     summary: pair('Destek taleplerini ilgili departman ve çalışanlara yönlendiren rol bazlı yönetim sistemi.', 'A role-based management system that routes support requests to the right department and agent.'),
     about: pair('Bir kuruluşta destek talepleri çoğu zaman sorumlusu belli olmadan dolaşır. HearMeOut, talepleri birimlere bağlı konular altında toplar, uygun çalışana yönlendirir ve her rolün yalnızca görmesi gerekeni görmesini sağlar. Müşteri, çalışan, üst birim gözlemcisi ve yönetici için ayrı görünümleri olan Django uygulaması, Sunucu Taraflı Web Programlama dersi için iki kişilik ekiple geliştirilen bir üniversite projesidir.', 'In an organisation, support requests often circulate without a clear owner. HearMeOut collects requests under topics that belong to units, routes them to a suitable agent and shows each role only what it should see. The Django app has separate views for customers, agents, parent-unit observers and staff, and is a university project built by a team of two for the Server-Side Web Programming course.'),
@@ -199,7 +197,6 @@ export const projects = [
     title: 'Maison Atelier',
     category: pair('Web sitesi · Kurgusal marka konsept projesi', 'Website · Fictional brand concept project'),
     completed: true,
-    status: pair('Tamamlandı · Konsept proje', 'Completed · Concept project'),
     summary: pair('Kurgusal bir butik pastane için tasarlanmış, siparişe özel üretim planı ve kurumsal talep akışları sunan konsept web sitesi.', 'A concept website for a fictional boutique patisserie, with made-to-order production planning and corporate request flows.'),
     about: pair('Butik pastanelerde sipariş çoğu zaman mesajlaşmayla, eksik bilgiyle ve tekrar eden sorularla ilerler. Maison Atelier, kurgusal bir marka için bu süreci ürün kataloğu, sipariş planlayıcı ve kurumsal talep formuyla düzenleyen bir konsept web sitesidir. Marka, ürünler ve görseller kurgusaldır; sitedeki formlar demodur, hiçbir yere veri göndermez, yalnızca kullanıcının kendi cihazında saklar.', 'In boutique patisseries, orders often move through messages, missing details and repeated questions. Maison Atelier is a concept website for a fictional brand that organises this with a product catalogue, an order planner and a corporate request form. The brand, products and images are fictional; the forms are demos that send nothing anywhere and keep data only on the visitor’s own device.'),
     features: [
@@ -236,7 +233,7 @@ export const projects = [
     id: 'tarpets',
     coverCompanion: 1,
     title: 'TarPets',
-    category: pair('E-ticaret · Üniversite projesi', 'E-commerce · University project'),
+    category: pair('E-ticaret', 'E-commerce'),
     completed: true,
     summary: pair('Ürün kataloğu, alışveriş, sipariş ve stok yönetimi sunan evcil hayvan mağazası.', 'A pet store with a product catalogue, shopping, orders and stock management.'),
     about: pair('Evcil hayvan sahipleri ürünleri kategoriye göre keşfetmek, ayrıntılarını incelemek ve sipariş vermek ister; mağaza yöneticisi stok ve fiyatı yönetmek ister. TarPets bu iki ihtiyacı tek bir mağaza uygulamasında birleştirir. Yerelde çalışan bir üniversite projesidir; ödeme akışı gerçek ödeme almayan bir demodur.', 'Pet owners want to browse supplies by category, review the details and place an order; the store admin wants to manage stock and prices. TarPets brings both needs into one shop application. It is a university project that runs locally; its checkout is a demo that takes no real payments.'),
@@ -303,9 +300,9 @@ export const projects = [
     focus: 'data-ai',
     cardTechnologies: ['Python', 'pandas', 'scikit-learn'],
     title: 'Intelligent Inventory',
-    category: pair('Bitirme projesi · Veri bilimi ve karar desteği', 'Graduation project · Data science and decision support'),
+    category: pair('Veri bilimi ve karar desteği', 'Data science and decision support'),
     completed: false,
-    groupLabel: pair('Devam eden bitirme projesi', 'Ongoing graduation project'),
+    groupLabel: pair('Devam eden proje', 'Ongoing project'),
     summary: pair('Talep tahmini ve stok optimizasyonunu bir araya getirmeyi amaçlayan, geliştirilmekte olan çok şubeli karar destek sistemi.', 'A multi-branch decision-support system in development that aims to combine demand forecasting and inventory optimisation.'),
     about: pair('Talep değiştikçe ne zaman ve ne kadar stok tutulacağına karar vermek zorlaşabilir. Bu bitirme projesi, talep tahmini ve stok optimizasyonunu bir araya getirerek stok kararlarını veren işletme çalışanlarını desteklemeyi amaçlıyor. Proje devam ediyor; veriler, deneyler ve akademik kaynaklar bu sayfada yayınlanmaz, yalnızca kavramsal akış gösterilir.', 'Changing demand can make it hard to decide when and how much stock to hold. This graduation project aims to combine demand forecasting and inventory optimisation to support the people who make stock decisions. The project is ongoing; data, experiments and academic sources are not published on this page, only the conceptual flow.'),
     process: {

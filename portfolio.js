@@ -1,4 +1,4 @@
-import { copy, meta, projectsForPage } from './content.js?v=20261205b';
+import { copy, meta, projectsForPage } from './content.js?v=20261205c';
 import { profile } from './profile-data.js?v=20261203a';
 import { preferences } from './preferences.js?v=20261205a';
 
@@ -44,7 +44,7 @@ function element(tag, className, text) {
 }
 
 function status(project) {
-  return t(project.status ?? (project.completed ? copy.done : copy.ongoing));
+  return t(project.status ?? copy.ongoing);
 }
 
 function techList(technologies) {
@@ -110,7 +110,8 @@ function renderCards() {
 
     const content = element('div', 'card-body');
     const meta = element('div', 'card-meta');
-    meta.append(element('p', 'category', t(entry.category)), element('span', `status ${entry.completed ? 'complete' : 'ongoing'}`, status(entry)));
+    meta.append(element('p', 'category', t(entry.category)));
+    if (!entry.completed) meta.append(element('span', 'status ongoing', status(entry)));
     const heading = element('h3', 'card-title');
     const trigger = element('a', 'card-trigger', entry.displayTitle ? t(entry.displayTitle) : entry.title);
     trigger.href = projectURL(entry).href;
@@ -156,8 +157,9 @@ function renderDetails() {
   galleryNote.hidden = !project.galleryNote;
   byId('detail-category').textContent = t(project.category);
   const state = byId('detail-status');
-  state.className = `status ${project.completed ? 'complete' : 'ongoing'}`;
-  state.textContent = status(project);
+  state.className = 'status ongoing';
+  state.hidden = project.completed;
+  state.textContent = project.completed ? '' : status(project);
 
   const bulletList = (items) => {
     const list = element('ul', 'features');
@@ -299,17 +301,6 @@ function renderProfile() {
     element('p', 'profile-entry-meta', t(program)),
     element('p', 'profile-period', t(period)),
   );
-
-  const certificates = profile.certificates.map((entry) => {
-    const row = element('article', 'certificate');
-    row.append(
-      element('h3', '', entry.title),
-      element('p', 'profile-entry-meta', t(entry.type)),
-      element('p', 'profile-period', t(entry.date)),
-    );
-    return row;
-  });
-  document.querySelector('[data-profile-certificates]')?.replaceChildren(...certificates);
 }
 
 function renderMeta() {
