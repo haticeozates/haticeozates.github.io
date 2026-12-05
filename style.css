@@ -92,6 +92,15 @@ h1 { margin-top: .24rem; font-size: clamp(2.15rem, 4.1vw, 3.25rem); letter-spaci
 .action.primary:hover { background: var(--accent-button-hover); }
 #projects { scroll-margin: 1rem; border-top: 1px solid var(--line); padding-block: clamp(18px, 2.2vw, 27px) 0; }
 .section-title { margin-bottom: .87rem; font-size: clamp(1.36rem, 2.7vw, 1.8rem); font-weight: 850; letter-spacing: -.042em; line-height: 1.2; }
+.project-filters { display: flex; gap: .45rem; flex-wrap: wrap; }
+.project-filter { min-height: 44px; padding: .45rem .8rem; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface); color: var(--ink); font: inherit; font-size: .83rem; font-weight: 750; }
+.project-filter:hover { color: var(--accent); background: var(--accent-light); }
+.project-filter[aria-pressed="true"] { background: var(--accent-button); border-color: var(--accent-button); color: var(--accent-button-text); }
+.filter-result { color: var(--muted); margin: .5rem 0 .8rem; font-size: .78rem; }
+.project-share { display: grid; justify-items: start; gap: .4rem; }
+.share-status { color: var(--muted); font-size: .83rem; }
+.share-status:empty { display: none; }
+.share-input { min-width: 0; width: 100%; padding: .5rem; background: var(--surface); color: var(--ink); border: 1px solid var(--line-strong); border-radius: 6px; font: inherit; }
 .projects-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
 .project-card { position: relative; display: flex; flex-direction: column; min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 13px; transition: border-color .18s, box-shadow .18s; }
 .project-card:hover { border-color: var(--line-strong); box-shadow: 0 8px 24px var(--shadow); }
@@ -110,7 +119,7 @@ h1 { margin-top: .24rem; font-size: clamp(2.15rem, 4.1vw, 3.25rem); letter-spaci
 .status.complete { background: var(--success-bg); color: var(--success); }
 .status.ongoing { background: var(--ongoing-bg); color: var(--ongoing); }
 .card-title { margin-top: .54rem; font-size: clamp(1.25rem, 2vw, 1.56rem); line-height: 1.12; letter-spacing: -.038em; font-weight: 850; }
-.card-trigger { margin: 0; padding: 0; border: 0; color: inherit; background: transparent; font: inherit; text-align: left; }
+.card-trigger { margin: 0; padding: 0; border: 0; color: inherit; background: transparent; font: inherit; text-align: left; text-decoration: none; }
 .card-trigger::after { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: 12px; }
 .card-trigger:focus-visible { outline: none; }
 .summary { margin: .44rem 0 .9rem; color: var(--body); font-size: 1rem; }
