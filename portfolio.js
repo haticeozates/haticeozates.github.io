@@ -1,4 +1,4 @@
-import { copy, meta, projectsForPage } from './content.js?v=20261205c';
+import { copy, meta, projectsForPage } from './content.js?v=20261205e';
 import { profile } from './profile-data.js?v=20261203a';
 import { preferences } from './preferences.js?v=20261205a';
 
@@ -138,8 +138,7 @@ function renderCards() {
     }
     content.append(footer);
     card.append(content);
-    if (!entry.groupLabel || selectedFilter !== 'all') return [card];
-    return [element('h3', 'group-label', t(entry.groupLabel)), card];
+    return [card];
   });
   cards.replaceChildren(...nodes);
 }

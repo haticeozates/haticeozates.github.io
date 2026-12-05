@@ -67,9 +67,9 @@ img { display: block; }
 .skip:focus { transform: none; }
 .wrap { width: min(calc(100% - 2 * var(--gutter)), 1060px); margin-inline: auto; }
 .page-header { background: var(--surface); border-bottom: 1px solid var(--line); }
-.header-inner, .brand, .header-nav, .language, .profile-links { display: flex; align-items: center; }
+.header-inner, .header-nav, .language, .profile-links { display: flex; align-items: center; }
+.header-nav { margin-inline-start: auto; }
 .header-inner { min-height: 62px; justify-content: space-between; gap: .55rem; }
-.brand { gap: .62rem; font-weight: 800; white-space: nowrap; font-size: .9rem; }
 .header-nav { gap: clamp(.45rem, 1.6vw, 1.15rem); white-space: nowrap; font-size: .875rem; font-weight: 750; }
 .header-nav > a { display: flex; min-height: 44px; align-items: center; }
 .header-nav > a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
@@ -90,11 +90,12 @@ h1 { margin-top: .24rem; font-size: clamp(2.15rem, 4.1vw, 3.25rem); letter-spaci
 .action.primary:hover { background: var(--accent-button-hover); }
 #projects { scroll-margin: 1rem; border-top: 1px solid var(--line); padding-block: clamp(18px, 2.2vw, 27px) 0; }
 .section-title { margin-bottom: .87rem; font-size: clamp(1.36rem, 2.7vw, 1.8rem); font-weight: 850; letter-spacing: -.042em; line-height: 1.2; }
-.project-filters { display: flex; gap: .45rem; flex-wrap: wrap; }
+.project-filters { display: flex; gap: .45rem; flex-wrap: wrap; margin-bottom: .85rem; }
 .project-filter { min-height: 44px; padding: .45rem .8rem; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface); color: var(--ink); font: inherit; font-size: .83rem; font-weight: 750; }
 .project-filter:hover { color: var(--accent); background: var(--accent-light); }
 .project-filter[aria-pressed="true"] { background: var(--accent-button); border-color: var(--accent-button); color: var(--accent-button-text); }
-.filter-result { color: var(--muted); margin: .5rem 0 .8rem; font-size: .78rem; }
+/* Announced to screen readers; the filter buttons already show the counts. */
+.filter-result { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .project-share { display: grid; justify-items: start; gap: .4rem; }
 .share-status { color: var(--muted); font-size: .83rem; }
 .share-status:empty { display: none; }
@@ -126,12 +127,6 @@ h1 { margin-top: .24rem; font-size: clamp(2.15rem, 4.1vw, 3.25rem); letter-spaci
 .project-card:hover .card-action { text-decoration-color: currentColor; }
 .technologies { display: flex; flex-wrap: wrap; gap: .35rem; list-style: none; padding: 0; }
 .tech { border: 1px solid var(--line); background: var(--chip); color: var(--muted); font-size: .81rem; font-weight: 750; border-radius: 6px; padding: .2rem .36rem; }
-.group-label { grid-column: 1 / -1; margin-top: .55rem; color: var(--muted); font-size: .875rem; font-weight: 800; letter-spacing: .01em; }
-.project-card.inventory { grid-column: 1 / -1; background: var(--chip); border-style: dashed; }
-.inventory .summary, .inventory .project-process { max-width: 62ch; }
-.inventory .card-body { justify-content: center; padding: clamp(18px, 3vw, 42px); }
-.inventory .card-footer { margin-top: 0; }
-.inventory .card-action { margin-left: 0; }
 .project-process { width: 100%; margin: 0 0 .9rem; }
 .project-process figcaption { margin-bottom: .35rem; color: var(--muted); font-size: .81rem; font-weight: 750; }
 .process-steps { display: flex; flex-wrap: wrap; gap: .35rem; padding: 0; list-style: none; }
@@ -150,7 +145,7 @@ h1 { margin-top: .24rem; font-size: clamp(2.15rem, 4.1vw, 3.25rem); letter-spaci
 .profile-panel h2 { margin-bottom: .58rem; font-size: clamp(1.22rem, 2.6vw, 1.56rem); font-weight: 850; letter-spacing: -.035em; line-height: 1.2; }
 .profile-panel h3 { color: var(--ink); font-size: 1rem; font-weight: 850; }
 .profile-panel p { color: var(--body); max-width: 68ch; }
-.education-panel, .contact-panel { padding-inline-start: clamp(7px, 3vw, 29px); }
+.education-panel { padding-inline-start: clamp(7px, 3vw, 29px); }
 .profile-entry-meta { margin-top: .17rem; }
 .profile-panel .profile-period { color: var(--muted); font-size: .875rem; font-weight: 750; margin-top: .25rem; }
 .section-body { display: grid; gap: .45rem; }
@@ -206,8 +201,7 @@ dialog::backdrop { background: #26191499; }
   .detail-body .gallery { position: sticky; top: 0; }
   .profile-sections { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 1.6rem; }
   .about-panel { grid-column: span 2; }
-  .cv-panel, .contact-panel { padding-inline-start: .1rem; }
-  .contact-panel { grid-column: span 2; }
+  .contact-panel { grid-column: 1 / -1; }
 }
 @media (max-width: 800px) {
   .intro { gap: 1rem; }
@@ -221,7 +215,6 @@ dialog::backdrop { background: #26191499; }
   .header-inner { min-height: 55px; }
   .projects-grid, .profile-sections { grid-template-columns: minmax(0, 1fr); }
   .profile-panel { padding-inline-start: .1rem; }
-  .inventory .card-body { padding: clamp(13px, 2vw, 20px); }
   .cover { aspect-ratio: 2; }
   .detail-dialog { max-width: calc(100% - 16px); max-height: calc(100dvh - 16px); border-radius: 11px; }
   .detail-layout { max-height: calc(100dvh - 18px); }

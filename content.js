@@ -75,7 +75,6 @@ export const projects = [
     id: 'stajasistan',
     focus: 'data-ai',
     cardTechnologies: ['Python', 'RAG', 'BM25'],
-    groupLabel: pair('Seçili uygulamalar', 'Selected applications'),
     coverCompanion: 5,
     title: 'StajAsistan 2.0',
     category: pair('Yapay zekâ · Yerel soru-cevap asistanı', 'AI · Local Q&A assistant'),
@@ -302,7 +301,6 @@ export const projects = [
     title: 'Intelligent Inventory',
     category: pair('Veri bilimi ve karar desteği', 'Data science and decision support'),
     completed: false,
-    groupLabel: pair('Devam eden proje', 'Ongoing project'),
     summary: pair('Talep tahmini ve stok optimizasyonunu bir araya getirmeyi amaçlayan, geliştirilmekte olan çok şubeli karar destek sistemi.', 'A multi-branch decision-support system in development that aims to combine demand forecasting and inventory optimisation.'),
     about: pair('Talep değiştikçe ne zaman ve ne kadar stok tutulacağına karar vermek zorlaşabilir. Bu bitirme projesi, talep tahmini ve stok optimizasyonunu bir araya getirerek stok kararlarını veren işletme çalışanlarını desteklemeyi amaçlıyor. Proje devam ediyor; veriler, deneyler ve akademik kaynaklar bu sayfada yayınlanmaz, yalnızca kavramsal akış gösterilir.', 'Changing demand can make it hard to decide when and how much stock to hold. This graduation project aims to combine demand forecasting and inventory optimisation to support the people who make stock decisions. The project is ongoing; data, experiments and academic sources are not published on this page, only the conceptual flow.'),
     process: {
@@ -322,7 +320,7 @@ export const projects = [
 
 
 export async function projectsForPage() {
-  const featuredOrder = ['inventory', 'stajasistan', 'hearmeout', 'aftercare', 'smartrecipe', 'maison', 'tarpets', 'blokza'];
+  const featuredOrder = ['stajasistan', 'inventory', 'hearmeout', 'aftercare', 'smartrecipe', 'maison', 'tarpets', 'blokza'];
   const rank = new Map(featuredOrder.map((id, index) => [id, index]));
   return [...projects].sort((a, b) => (rank.get(a.id) ?? Infinity) - (rank.get(b.id) ?? Infinity));
 }
