@@ -1,6 +1,6 @@
-import { copy, meta, projectsForPage } from './content.js?v=20261203a';
+import { copy, meta, projectsForPage } from './content.js?v=20261205a';
 import { profile } from './profile-data.js?v=20261203a';
-import { preferences } from './preferences.js?v=20261203a';
+import { preferences } from './preferences.js?v=20261205a';
 
 const projects = await projectsForPage();
 
