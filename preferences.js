@@ -51,6 +51,11 @@ export function preferences(onLanguageChange) {
     button.addEventListener('click', () => {
       applyLanguage(button.dataset.language);
       savePreference(languageKey, language);
+      const url = new URL(location.href);
+      if (url.searchParams.has('lang')) {
+        url.searchParams.set('lang', language);
+        history.replaceState(null, '', url);
+      }
     });
   }
   themeButton.addEventListener('click', () => {
@@ -62,5 +67,8 @@ export function preferences(onLanguageChange) {
     if (!explicitTheme) applyTheme(matches ? 'dark' : 'light');
   });
 
-  applyLanguage(getPreference(languageKey) === 'en' ? 'en' : 'tr');
+  const requestedLanguage = new URLSearchParams(location.search).get('lang');
+  applyLanguage(requestedLanguage === 'en' || requestedLanguage === 'tr'
+    ? requestedLanguage
+    : (getPreference(languageKey) === 'en' ? 'en' : 'tr'));
 }
