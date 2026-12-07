@@ -151,6 +151,46 @@ export const projects = [
     ],
   },
   {
+    id: 'luma',
+    title: 'Luma',
+    category: pair('Mobil uygulama · Cilt bakım rutini', 'Mobile app · Skincare routine'),
+    completed: true,
+    summary: pair('Cilt bakım rutinini planlayan, günlük takip eden ve kayıtları cihazda şifreli saklayan mobil uygulama.', 'A mobile app that plans and tracks a daily skincare routine and keeps records encrypted on the device.'),
+    about: pair('Cilt bakım rutinleri hızla büyür: ürünler birikir, adımlar atlanır, hangi ürünün gerçekten kullanıldığı karışır. Luma rutini, ürün dolabını ve günlük notu tek yerde toplar. Hesap, sunucu ve yapay zekâ hizmeti yoktur; kişisel kayıtlar yalnızca cihazda, şifreli tutulur. Uygulama yalnızca kullanıcının kaydettiği şeyler hakkında konuşur: teşhis koymaz, ürün puanlamaz, satış yapmaz. V1 tamamlandı; uygulama mağazasında yayımlanmadı.', 'Skincare routines grow quickly: products pile up, steps get skipped and it becomes unclear which product is actually in use. Luma keeps the routine, the product shelf and a daily note in one place. There is no account, server or AI service; personal records stay on the device, encrypted. The app only speaks about what the user recorded: it does not diagnose, score products or sell anything. V1 is complete; it has not been published on an app store.'),
+    features: [
+      pair('Bugün: sabah ve akşam adımlarını işaretleme ve geri alma, günlük tamamlanma ve seri', 'Today: check off and undo morning and evening steps, with daily completion and streak'),
+      pair('Rutin planı: şablondan ya da sıfırdan rutin, gün seçimi, adıma ürün bağlama; geçmiş günlerin kayıtları rutin değişse de korunur', 'Routine plan: build from a template or from scratch, choose days and link products to steps; past days keep their records even when a routine changes'),
+      pair('Dolabım: elle ürün ekleme, açılış tarihi ve açıldıktan sonra kullanım süresi (PAO), favori ve “bitmek üzere” işaretleri', 'My shelf: add products by hand with opening date and period-after-opening (PAO), plus favourite and “running low” flags'),
+      pair('Luma Koç: yapay zekâ modeli değil, cihazda çalışan yerel bir kural motoru; dayandığı kaydı söyler, ürün veya tıbbi öneri vermez', 'Luma Coach: not an AI model but a local rule engine on the device; it names the record it relied on and gives no product or medical advice'),
+      pair('İlerleme ve cilt günlüğü: haftalık oran kaç kayıtlı güne dayandığını söyler; en az 3 gün kayıt olmadan yorum yapılmaz', 'Progress and skin journal: the weekly rate states how many recorded days it is based on; there is no comment until at least 3 days are recorded'),
+      pair('Keşfet: Open Beauty Facts’te ad veya barkodla ürün arama yalnızca kullanıcı “Ara”ya bastığında; sonuçlar doğrulanmamış olarak etiketlenir', 'Explore: Open Beauty Facts search by name or barcode only when the user presses Search; results are labelled as unverified'),
+    ],
+    decisions: [
+      pair('Veri güvenliği önce: rutinler, günlük ve ürünler Hive’da AES-256 ile şifrelenir; anahtar iOS Keychain / Android Keystore’da (flutter_secure_storage) tutulur. iOS’ta bu dosyalar cihaz yedeklerinin dışında bırakılır.', 'Data safety first: routines, journal entries and products are encrypted with AES-256 in Hive; the key is kept in the iOS Keychain / Android Keystore (flutter_secure_storage). On iOS these files are excluded from device backups.'),
+      pair('Koç bir model değil, saf fonksiyonlardaki sabit kurallar ve şablon cümlelerdir: her cümle kullanıcının kayıtlarından hesaplanır ve arayüz olmadan test edilebilir. Ödünleşim, serbest sohbet yerine sınırlı ama doğrulanabilir ifadelerdir.', 'The coach is not a model but fixed rules and template sentences in pure functions: every sentence is computed from the user’s records and can be tested without the UI. The trade-off is limited but verifiable wording instead of free conversation.'),
+      pair('Ağ yalnızca açık bir kullanıcı işleminde: açılışta istek yoktur; “Ara”, barkod araması veya “Görseli yükle” Open Beauty Facts’e tek bir istek gönderir. Kişisel kayıt gönderilmez.', 'Network only on an explicit user action: nothing is requested at start-up; Search, a barcode lookup or “Load image” sends one request to Open Beauty Facts. No personal record is sent.'),
+      pair('Doğrulama sınırları açık: portföy kopyası 309 otomatik testle doğrulandı ama ayrıca simülatörde derlenmedi; galerideki ekranlar özgün V1 simülatör derlemesinden sentetik verilerle alındı. Gerçek cihaz testi ve mağaza yayını yapılmadı.', 'Clear verification limits: the portfolio copy is verified by 309 automated tests but was not separately built in the Simulator; the gallery screens come from the original V1 Simulator build with synthetic data. No real-device testing or store release was done.'),
+    ],
+    technical: [
+      pair('Portföy kopyası 309 otomatik testle doğrulandı, flutter analyze temiz: şifreli depolama, veri göçü ve anahtar kaybı durumu, rutin geçmişi ve istatistikler, koç ve haftalık yorum ifadeleri, gizlilik regresyonları, erişilebilirlik etiketleri ve ilk kullanım akışları.', 'The portfolio copy is verified by 309 automated tests, and flutter analyze is clean: encrypted storage, data migration and key-loss handling, routine history and statistics, coach and weekly wording, privacy regressions, accessibility labels and first-use flows.'),
+      pair('Uygulamayla gelen 14 katalog ürünü sentetiktir: “Örnek Marka” adını taşır, barkod, görsel veya bağlantı içermez ve barkod aramasıyla eşleşmez. Depoda Open Beauty Facts kaydı veya görseli yoktur.', 'The 14 bundled catalogue products are synthetic: they carry the “Örnek Marka” (Sample Brand) name, have no barcode, photo or link and never match a barcode lookup. The repository contains no Open Beauty Facts records or images.'),
+      pair('Ekran görüntüleri özgün V1 sürümünün iOS Simülatörü derlemesinden (iPhone 17, iOS 26.2) sentetik verilerle alındı. Herkese açık portföy kopyası ayrıca simülatörde derlenmedi veya çalıştırılmadı.', 'The screenshots were taken from the original V1 build in the iOS Simulator (iPhone 17, iOS 26.2) with synthetic data. The public portfolio copy was not separately built or run in the Simulator.'),
+      pair('Gerçek cihaz testi yapılmadı (bildirimler, Keychain kalıcılığı, VoiceOver, performans) ve uygulama mağazada yayımlanmadı; Android derlemesi de denenmedi. Tıbbi cihaz değildir.', 'No real-device testing was done (notifications, Keychain persistence, VoiceOver, performance) and the app was not published on a store; the Android build was not tried either. It is not a medical device.'),
+    ],
+    technologies: ['Flutter', 'Dart', 'Riverpod', 'Hive', 'flutter_secure_storage', 'flutter_local_notifications'],
+    galleryNote: pair('309 test · Sentetik veri · Cihazda şifreli', '309 tests · Synthetic data · Encrypted on device'),
+    github: 'https://github.com/haticeozates/luma-skincare',
+    shots: [
+      shot('luma-cover', 'Bugün ve Dolabım ekranları yan yana: akşam rutini işaretleniyor, dolapta yalnızca sentetik “Örnek Marka” ürünleri', 'Today and My shelf side by side: the evening routine being checked off, with only synthetic “Örnek Marka” products on the shelf'),
+      shot('luma-today', 'Bugün: günün bakım akışı, 2/6 adım tamamlandı ve akşam rutininin işaretlenen adımları', 'Today: the day’s care flow, 2 of 6 steps done and the checked steps of the evening routine'),
+      shot('luma-shelf', 'Dolabım: kategori kapsaması, açılış tarihi ve PAO bilgisi, favori ve “bitmek üzere” işaretleri', 'My shelf: category coverage, opening date and PAO, favourite and “running low” flags'),
+      shot('luma-routine-plan', 'Rutin planı: akşam ve sabah rutinleri, gün seçimi ve sıralanabilir adımlar', 'Routine plan: evening and morning routines, day selection and reorderable steps'),
+      shot('luma-explore', 'Keşfet: ad veya barkodla arama, içerik analizi ve elle ürün ekleme', 'Explore: search by name or barcode, ingredient analysis and adding a product by hand'),
+      shot('luma-coach', 'Luma Koç: “Yerel kural motoru · Cihaz içinde”; yapay zekâ modeli kullanmaz, internete veri göndermez', 'Luma Coach: “Local rule engine · On device”; it uses no AI model and sends no data to the internet'),
+      shot('luma-progress', 'İlerleme: haftalık oran yalnızca kayıt girilen güne dayanır ve bunu açıkça söyler', 'Progress: the weekly rate is based only on recorded days and says so plainly'),
+    ],
+  },
+  {
     id: 'hearmeout',
     coverCompanion: 6,
     title: 'HearMeOut',
@@ -320,7 +360,7 @@ export const projects = [
 
 
 export async function projectsForPage() {
-  const featuredOrder = ['stajasistan', 'inventory', 'hearmeout', 'aftercare', 'smartrecipe', 'maison', 'tarpets', 'blokza'];
+  const featuredOrder = ['stajasistan', 'inventory', 'hearmeout', 'aftercare', 'smartrecipe', 'luma', 'maison', 'tarpets', 'blokza'];
   const rank = new Map(featuredOrder.map((id, index) => [id, index]));
   return [...projects].sort((a, b) => (rank.get(a.id) ?? Infinity) - (rank.get(b.id) ?? Infinity));
 }
