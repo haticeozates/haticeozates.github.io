@@ -1,5 +1,5 @@
-import { copy, meta, projectsForPage } from './content.js?v=20261207a';
-import { profile } from './profile-data.js?v=20261203a';
+import { copy, meta, projectsForPage } from './content.js?v=20261208a';
+import { profile } from './profile-data.js?v=20261208a';
 import { preferences } from './preferences.js?v=20261205a';
 
 const projects = await projectsForPage();
@@ -106,6 +106,12 @@ function renderCards() {
         cover.append(mobile);
       }
       card.append(cover);
+    } else if (entry.process) {
+      const cover = element('figure', 'cover process-cover');
+      const steps = element('ol', 'process-steps');
+      for (const step of entry.process.steps) steps.append(element('li', '', t(step)));
+      cover.append(element('figcaption', '', t(entry.process.label)), steps);
+      card.append(cover);
     }
 
     const content = element('div', 'card-body');
@@ -125,18 +131,9 @@ function renderCards() {
     heading.append(trigger);
 
     const footer = element('div', 'card-footer');
-    if (entry.technologies) footer.append(techList(entry.cardTechnologies ?? entry.technologies.slice(0, 3)));
+    if (entry.technologies) footer.append(techList(entry.technologies.slice(0, 4)));
     footer.append(element('span', 'card-action', t(copy.detail)));
-    content.append(meta, heading, element('p', 'summary', t(entry.summary)));
-    if (entry.galleryNote) content.append(element('p', 'card-gallery-note category', t(entry.galleryNote)));
-    if (entry.process) {
-      const diagram = element('figure', 'project-process');
-      const steps = element('ol', 'process-steps');
-      for (const step of entry.process.steps) steps.append(element('li', '', t(step)));
-      diagram.append(element('figcaption', '', t(entry.process.label)), steps);
-      content.append(diagram);
-    }
-    content.append(footer);
+    content.append(meta, heading, element('p', 'summary', t(entry.summary)), footer);
     card.append(content);
     return [card];
   });
@@ -151,9 +148,6 @@ function section(label, child) {
 
 function renderDetails() {
   byId('detail-title').textContent = project.displayTitle ? t(project.displayTitle) : project.title;
-  const galleryNote = byId('gallery-note');
-  galleryNote.textContent = project.galleryNote ? t(project.galleryNote) : '';
-  galleryNote.hidden = !project.galleryNote;
   byId('detail-category').textContent = t(project.category);
   const state = byId('detail-status');
   state.className = 'status ongoing';
@@ -165,21 +159,12 @@ function renderDetails() {
     for (const item of items) list.append(element('li', '', t(item)));
     return list;
   };
-  const parts = [section(copy.about, element('p', 'purpose-text', t(project.about)))];
-  if (project.features?.length) parts.push(section(copy.features, bulletList(project.features)));
-  if (project.process) {
-    const steps = element('ol', 'process-steps');
-    for (const stepLabel of project.process.steps) steps.append(element('li', '', t(stepLabel)));
-    parts.push(section(project.process.label, steps));
-  }
-  if (project.decisions?.length) parts.push(section(copy.decisions, bulletList(project.decisions)));
-  if (project.technologies?.length) parts.push(section(copy.technology, techList(project.technologies)));
-  if (project.credits) parts.push(section(copy.credits, element('p', 'credits-text', t(project.credits))));
+  const parts = [];
   if (project.github || project.demo) {
     const links = element('div', 'detail-links');
     for (const [label, url, className] of [
       ['GitHub', project.github, 'action'],
-      [language === 'tr' ? 'Canlı demo' : 'Live demo', project.demo, 'action primary'],
+      [t(project.demoLabel ?? copy.demo), project.demo, 'action primary'],
     ]) {
       if (!url) continue;
       const link = element('a', className, label);
@@ -190,35 +175,15 @@ function renderDetails() {
     }
     parts.push(links);
   }
-  const share = element('div', 'project-share');
-  const shareButton = element('button', 'action', t(copy.share));
-  shareButton.type = 'button';
-  const shareStatus = element('p', 'share-status');
-  shareStatus.setAttribute('role', 'status');
-  const shareInput = element('input', 'share-input');
-  shareInput.type = 'url';
-  shareInput.readOnly = true;
-  shareInput.hidden = true;
-  shareInput.value = projectURL(project).href;
-  shareInput.setAttribute('aria-label', t(copy.share));
-  shareButton.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(shareInput.value);
-      shareStatus.textContent = t(copy.copied);
-    } catch {
-      shareInput.hidden = false;
-      shareStatus.textContent = t(copy.copyFallback);
-      shareInput.select();
-      shareInput.focus();
-    }
-  });
-  share.append(shareButton, shareStatus, shareInput);
-  parts.push(share);
-  if (project.technical?.length) {
-    const box = element('details', 'technical-details');
-    box.append(element('summary', '', t(copy.technical)), bulletList(project.technical));
-    parts.push(box);
+  parts.push(section(copy.about, element('p', 'purpose-text', t(project.about))));
+  if (project.features?.length) parts.push(section(copy.features, bulletList(project.features)));
+  if (project.process) {
+    const steps = element('ol', 'process-steps');
+    for (const stepLabel of project.process.steps) steps.append(element('li', '', t(stepLabel)));
+    parts.push(section(project.process.label, steps));
   }
+  if (project.technologies?.length) parts.push(section(copy.technology, techList(project.technologies)));
+  if (project.credits) parts.push(element('p', 'credits-text', `${t(copy.credits)}: ${t(project.credits)}`));
   byId('project-details').replaceChildren(...parts);
   gallery.hidden = !project.shots.length;
   byId('detail-body').classList.toggle('text-only', gallery.hidden);

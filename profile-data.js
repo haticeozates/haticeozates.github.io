@@ -2,8 +2,8 @@ const pair = (tr, en) => ({ tr, en });
 
 export const profile = {
   about: pair(
-    'Bilgisayar mühendisliği son sınıf öğrencisiyim. Projelerimde web (Next.js, Django), mobil (Flutter) ve veri odaklı (Python) çözümler geliştirdim. Her projede önce hedef kullanıcıyı ve problemi tanımlıyor, ardından arayüzü, arka ucu ve testleri kuruyorum; tasarım kararlarını ve sınırlamaları açıkça yazmaya özen gösteriyorum.',
-    'I am a final-year computer engineering student. In my projects I have built web (Next.js, Django), mobile (Flutter) and data-driven (Python) solutions. In each one I start by defining the target user and the problem, then build the interface, back end and tests, and I take care to write down design decisions and limitations clearly.',
+    'Derslerimin yanında öğrenci asistanı olarak laboratuvar oturumlarında öğretim ekibine destek verdim; bölüm ve fakülte temsilcisi olarak da öğrencilerin görüşlerini öğretim ekibine ilettim. Perakende sektöründe çalışırken de müşterilerin neye ihtiyaç duyduğunu yakından görme fırsatı buldum. Bir problemi anlayıp ona uygun ürünü tasarlamak en çok keyif aldığım kısım; bu yüzden ürün yönetimi alanında ilerlemek istiyorum.',
+    'Alongside my studies, I supported the teaching team in lab sessions as a student assistant and passed students’ views on to the faculty as a department and faculty representative. Working in retail has also given me a close look at what customers actually need. Understanding a problem and shaping the right product for it is the part I enjoy most, which is why I want to grow into product management.',
   ),
   education: {
     institution: pair('İstanbul Topkapı Üniversitesi', 'Istanbul Topkapi University'),

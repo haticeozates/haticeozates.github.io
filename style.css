@@ -80,6 +80,7 @@ img { display: block; }
 .eyebrow { display: flex; align-items: center; gap: .6rem; color: var(--accent); font-size: .875rem; font-weight: 850; }
 .eyebrow::before { content: ''; display: inline-block; width: 19px; height: 1px; background: var(--accent); }
 h1 { margin-top: .24rem; font-size: clamp(2.15rem, 4.1vw, 3.25rem); letter-spacing: -.055em; font-weight: 800; line-height: 1.08; }
+.subtitle { margin-top: .3rem; color: var(--accent); font-size: clamp(1rem, 1.6vw, 1.12rem); font-weight: 800; }
 .bio { margin-top: .62rem; max-width: 67ch; color: var(--body); }
 .profile { display: grid; gap: .65rem; justify-items: start; padding-inline-start: .95rem; border-inline-start: 2px solid var(--line-strong); }
 .profile-links { flex-wrap: wrap; gap: .4rem; }
@@ -132,6 +133,10 @@ h1 { margin-top: .24rem; font-size: clamp(2.15rem, 4.1vw, 3.25rem); letter-spaci
 .process-steps { display: flex; flex-wrap: wrap; gap: .35rem; padding: 0; list-style: none; }
 .process-steps li { display: flex; align-items: center; gap: .35rem; border: 1px solid var(--line); border-radius: 6px; padding: .2rem .35rem; background: var(--surface); color: var(--ink); font-size: .81rem; font-weight: 750; }
 .process-steps li + li::before { content: '→' / ''; color: var(--accent); }
+.process-cover { grid-template: auto auto / minmax(0, 1fr); align-content: center; justify-items: center; gap: .7rem; padding: 1rem clamp(14px, 3vw, 30px); background-color: var(--gallery-bg); }
+.process-cover figcaption { color: var(--muted); font-size: .81rem; font-weight: 750; }
+.process-cover .process-steps { justify-content: center; max-width: 32rem; }
+.credits-text { color: var(--muted); font-size: .8rem; line-height: 1.45; }
 @media (hover: hover) and (pointer: fine) {
   .project-card:hover .cover img { transform: translateY(-2px) scale(1.018); box-shadow: 0 9px 22px var(--shadow); }
 }
