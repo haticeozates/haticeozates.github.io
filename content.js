@@ -21,7 +21,7 @@ export const copy = {
 
 // Page title and descriptions follow the selected language.
 export const meta = {
-  title: pair('Hatice Özateş · Bilgisayar Mühendisliği Öğrencisi', 'Hatice Özateş · Computer Engineering Student'),
+  title: pair('Hatice Özateş', 'Hatice Özateş'),
   description: pair(
     'Hatice Özateş · Bilgisayar mühendisliği son sınıf öğrencisi. Web ve mobil uygulamalar, yapay zekâ ve veri bilimi projeleri.',
     'Hatice Özateş · Final-year computer engineering student. Web and mobile apps, AI and data science projects.',

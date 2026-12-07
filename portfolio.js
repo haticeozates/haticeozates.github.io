@@ -1,4 +1,4 @@
-import { copy, meta, projectsForPage } from './content.js?v=20261208b';
+import { copy, meta, projectsForPage } from './content.js?v=20261208d';
 import { profile } from './profile-data.js?v=20261208b';
 import { preferences } from './preferences.js?v=20261205a';
 
