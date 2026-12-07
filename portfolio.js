@@ -1,5 +1,5 @@
-import { copy, meta, projectsForPage } from './content.js?v=20261208a';
-import { profile } from './profile-data.js?v=20261208a';
+import { copy, meta, projectsForPage } from './content.js?v=20261208b';
+import { profile } from './profile-data.js?v=20261208b';
 import { preferences } from './preferences.js?v=20261205a';
 
 const projects = await projectsForPage();
@@ -256,9 +256,6 @@ function openZoom(opener) {
 }
 
 function renderProfile() {
-  const about = document.querySelector('[data-profile-about]');
-  if (about) about.textContent = t(profile.about);
-
   const { institution, program, period } = profile.education;
   document.querySelector('[data-profile-education]')?.replaceChildren(
     element('h3', '', t(institution)),
