@@ -93,6 +93,38 @@ export const projects = [
     ],
   },
   {
+    id: 'bookstore',
+    coverCompanion: 6,
+    title: 'Kitabevi Sipariş Takip Sistemi',
+    displayTitle: pair('Kitabevi Sipariş Takip Sistemi', 'Bookstore Order Tracking System'),
+    category: pair('İş süreçleri yönetimi', 'Business process management'),
+    completed: true,
+    summary: pair(
+      'Perakende sektöründeki çalışma deneyimim sırasında karşılaştığım sipariş takip ihtiyaçlarından yola çıkarak geliştirdiğim, müşteri siparişlerini ve personel arasındaki koordinasyonu yönetmeye yönelik web uygulaması.',
+      'A web app for managing customer orders and coordination between staff, built around the order-tracking needs I came across while working in retail.',
+    ),
+    about: pair(
+      'Perakende sektöründeki çalışma deneyimim sırasında karşılaştığım sipariş takip ihtiyaçlarından yola çıkarak geliştirdiğim, müşteri siparişlerini ve personel arasındaki koordinasyonu yönetmeye yönelik web uygulaması. Görseller, örnek verilerle hazırlanmış bağımsız bir demodan alındı.',
+      'A web app for managing customer orders and coordination between staff, built around the order-tracking needs I came across while working in retail. The screenshots come from a standalone demo with sample data.',
+    ),
+    features: [
+      pair('Birden fazla kitapla sipariş girişi', 'Orders with several books'),
+      pair('Bildirim durumu takibi', 'Notification status tracking'),
+      pair('Arama ve filtreleme', 'Search and filters'),
+      pair('İşlem geçmişi ve geri alınabilir silme', 'Change history and undoable deletion'),
+    ],
+    technologies: ['Next.js', 'TypeScript', 'Supabase', 'PostgreSQL', 'React'],
+    shots: [
+      shot('bookstore-orders', 'Sipariş paneli', 'Order dashboard'),
+      shot('bookstore-new-order', 'Yeni sipariş', 'New order'),
+      shot('bookstore-filter', 'Duruma göre filtreleme', 'Filtering by status'),
+      shot('bookstore-status', 'Bildirim durumu', 'Notification status'),
+      shot('bookstore-history', 'İşlem geçmişi', 'Change history'),
+      shot('bookstore-trash', 'Çöp kutusu', 'Trash bin'),
+      shot('bookstore-mobile', 'Mobil görünüm', 'Mobile view'),
+    ],
+  },
+  {
     id: 'inventory',
     focus: 'data-ai',
     title: 'Intelligent Inventory',
