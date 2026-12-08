@@ -1,4 +1,4 @@
-import { copy, meta, projectsForPage } from './content.js?v=20261208h';
+import { copy, meta, projectsForPage } from './content.js?v=20261208i';
 import { profile } from './profile-data.js?v=20261208b';
 import { preferences } from './preferences.js?v=20261205a';
 
@@ -9,10 +9,18 @@ const cards = byId('project-cards');
 const filters = byId('project-filters');
 const filterOptions = [
   { id: 'all', label: copy.filterAll },
+  { id: 'web', label: copy.filterWeb },
+  { id: 'mobile', label: copy.filterMobile },
+  { id: 'desktop', label: copy.filterDesktop },
   { id: 'data-ai', label: copy.filterData },
-  { id: 'other', label: copy.filterOther },
+  { id: 'games', label: copy.filterGames },
 ];
 let selectedFilter = 'all';
+const headline = document.querySelector('.headline');
+const [headlineStart, headlineEnd] = headline.querySelectorAll('span[data-en]');
+new ResizeObserver(() => {
+  headline.classList.toggle('is-wrapped', headlineEnd.getBoundingClientRect().top > headlineStart.getBoundingClientRect().top + 1);
+}).observe(headline);
 const detail = byId('project-dialog');
 const zoom = byId('zoom-dialog');
 const gallery = byId('gallery');
@@ -54,7 +62,7 @@ function techList(technologies) {
 }
 
 function matchesFilter(entry, filter) {
-  return filter === 'all' || (filter === 'data-ai' ? entry.focus === 'data-ai' : entry.focus !== 'data-ai');
+  return filter === 'all' || entry.focus === filter;
 }
 
 function renderFilters() {

@@ -80,6 +80,10 @@ img { display: block; }
 .eyebrow { display: flex; align-items: center; gap: .6rem; color: var(--accent); font-size: .875rem; font-weight: 850; }
 .eyebrow::before { content: ''; display: inline-block; width: 19px; height: 1px; background: var(--accent); }
 h1 { margin-top: .24rem; font-size: clamp(2.15rem, 4.1vw, 3.25rem); letter-spacing: -.055em; font-weight: 800; line-height: 1.08; }
+.headline { margin-top: .42rem; color: var(--ink); font-size: clamp(1rem, 1.7vw, 1.14rem); font-weight: 750; letter-spacing: -.015em; line-height: 1.35; }
+.headline span { white-space: nowrap; }
+/* When the headline breaks onto two lines, the separator is hidden but keeps its width, so the break point does not move. */
+.headline.is-wrapped .headline-sep { visibility: hidden; }
 .bio { margin-top: .62rem; max-width: 67ch; color: var(--body); }
 .profile { display: grid; gap: .65rem; justify-items: start; padding-inline-start: .95rem; border-inline-start: 2px solid var(--line-strong); }
 .profile-links { flex-wrap: wrap; gap: .4rem; }
