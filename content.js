@@ -278,6 +278,38 @@ export const projects = [
     ],
   },
   {
+    id: 'renk-akisi',
+    title: 'Renk Akışı',
+    category: pair('Bulmaca oyunu', 'Puzzle game'),
+    completed: true,
+    summary: pair(
+      'Renkli sıvıları cam tüplerde sıralamaya dayalı, süre baskısı olmayan bir bulmaca oyunu. 100 klasik bölüm, 10 özel Akış Kilidi bölümü, kişisel rekorlar ve günlük hedefler sunar.',
+      'A relaxing water-sort puzzle game featuring 100 classic levels, 10 special Flow Lock levels, personal records and daily goals.',
+    ),
+    about: pair(
+      'Renkli sıvıları cam tüplerde sıralamaya dayalı, süre baskısı olmayan bir bulmaca oyunu. 100 klasik bölüm, 10 özel Akış Kilidi bölümü, kişisel rekorlar ve günlük hedefler sunar. Canlı ve pastel renk seçenekleri ile sembollü görünüm sayesinde farklı oynama tercihlerine uyum sağlar.',
+      'A relaxing water-sort puzzle game featuring 100 classic levels, 10 special Flow Lock levels, personal records and daily goals. Vivid and pastel color palettes, along with optional shape symbols, offer a more customizable gameplay experience.',
+    ),
+    features: [
+      pair('A* algoritmasıyla doğrulanmış sabit bölümler', 'Fixed levels verified with the A* algorithm'),
+      pair('Akış Kilidi mekanizması', 'Flow Lock mechanic'),
+      pair('Çevrimdışı oyun desteği', 'Offline play'),
+      pair('Yerel ilerleme kaydı', 'Local progress saving'),
+      pair('Sembollü görünüm ve azaltılmış hareket seçeneği', 'Shape symbols and a reduced motion option'),
+    ],
+    technologies: ['React', 'TypeScript', 'Capacitor', 'Vite'],
+    github: 'https://github.com/haticeozates/renk-akisi',
+    shots: [
+      shot('renk-akisi-classic', 'Klasik oyun ekranı', 'Classic game board'),
+      shot('renk-akisi-menu', 'Ana menü', 'Main menu'),
+      shot('renk-akisi-flow-lock', 'Akış Kilidi', 'Flow Lock'),
+      shot('renk-akisi-level-map', 'Seviye haritası', 'Level map'),
+      shot('renk-akisi-records', 'Kişisel rekorlar', 'Personal records'),
+      shot('renk-akisi-settings', 'Ayarlar', 'Settings'),
+      shot('renk-akisi-pastel-symbols', 'Pastel ve sembollü görünüm', 'Pastel colors with symbols'),
+    ],
+  },
+  {
     id: 'maison',
     coverCompanion: 5,
     title: 'Maison Atelier',
