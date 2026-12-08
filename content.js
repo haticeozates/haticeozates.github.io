@@ -247,6 +247,37 @@ export const projects = [
     ],
   },
   {
+    id: 'hatpass',
+    title: 'HatPass',
+    category: pair('Masaüstü uygulaması', 'Desktop app'),
+    completed: true,
+    summary: pair(
+      'Etkinlik keşfi, bilet satın alma ve sipariş takibi için geliştirdiğim Java masaüstü uygulaması. Yönetici paneli üzerinden etkinlikler, bilet kontenjanları, indirim kuponları ve satış raporları yönetilebiliyor.',
+      'A Java desktop app I built for finding events, buying tickets and tracking orders. An admin panel manages events, ticket quotas, discount coupons and sales reports.',
+    ),
+    about: pair(
+      'Etkinlik keşfi, bilet satın alma ve sipariş takibi için geliştirdiğim Java masaüstü uygulaması. Yönetici paneli üzerinden etkinlikler, bilet kontenjanları, indirim kuponları ve satış raporları yönetilebiliyor. Satın alma işlemleri demo amaçlıdır; gerçek ödeme alınmaz.',
+      'A Java desktop app I built for finding events, buying tickets and tracking orders. An admin panel manages events, ticket quotas, discount coupons and sales reports. Purchases are for demo only; no real payment is taken.',
+    ),
+    features: [
+      pair('Etkinlik arama ve filtreleme', 'Event search and filters'),
+      pair('Standart ve VIP bilet seçenekleri', 'Standard and VIP tickets'),
+      pair('Sipariş ve iptal yönetimi', 'Orders and cancellations'),
+      pair('Yönetici paneli ve satış raporları', 'Admin panel and sales reports'),
+    ],
+    technologies: ['Java', 'Swing', 'FlatLaf', 'Maven'],
+    github: 'https://github.com/haticeozates/hatpass-desktop',
+    shots: [
+      shot('hatpass-events', 'Etkinlikler ve satın alma', 'Events and purchase'),
+      shot('hatpass-login', 'Giriş ekranı', 'Sign-in screen'),
+      shot('hatpass-tickets', 'Biletlerim', 'My tickets'),
+      shot('hatpass-admin-overview', 'Yönetici özeti', 'Admin overview'),
+      shot('hatpass-admin-events', 'Etkinlik yönetimi', 'Event management'),
+      shot('hatpass-admin-coupons', 'İndirim kuponları', 'Discount coupons'),
+      shot('hatpass-admin-sales', 'Satış raporu', 'Sales report'),
+    ],
+  },
+  {
     id: 'maison',
     coverCompanion: 5,
     title: 'Maison Atelier',
