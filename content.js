@@ -271,7 +271,7 @@ export const projects = [
       pair('Otomatik talep atama', 'Automatic request assignment'),
       pair('Rol bazlı erişim', 'Role-based access'),
       pair('Ekip yönetimi', 'Team management'),
-      pair('Raporlama', 'Reporting'),
+      pair('Panel ve iş yükü özeti', 'Dashboard and workload overview'),
     ],
     technologies: ['Python', 'Django', 'SQLite', 'Bootstrap'],
     shots: [
