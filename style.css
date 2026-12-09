@@ -21,6 +21,7 @@
   --gallery-bg: #f3eee5;
   --shadow: #46302121;
   --cover-clinic: #dce7d9;
+  --cover-aftercare: #d9d7e4;
   --cover-pets: #efdbc4;
   --cover-blokza: #e4daed;
   --cover-highlight: #ffffff80;
@@ -49,6 +50,7 @@
   --gallery-bg: #372e28;
   --shadow: #0e090770;
   --cover-clinic: #3c4b40;
+  --cover-aftercare: #36334a;
   --cover-pets: #584231;
   --cover-blokza: #453851;
   --cover-highlight: #fff2dd14;
@@ -109,6 +111,7 @@ h1 { margin-top: .24rem; font-size: clamp(2.15rem, 4.1vw, 3.25rem); letter-spaci
 .project-card:hover { border-color: var(--line-strong); box-shadow: 0 8px 24px var(--shadow); }
 .project-card:focus-within { outline: 2px solid var(--focus); outline-offset: 3px; }
 .cover { position: relative; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; aspect-ratio: 2.12; border-radius: 12px 12px 0 0; background: radial-gradient(ellipse at 43% 14%, var(--cover-highlight), transparent 76%), var(--cover-clinic); overflow: hidden; border-bottom: 1px solid var(--line); }
+.aftercare .cover { background-color: var(--cover-aftercare); }
 .tarpets .cover { background-color: var(--cover-pets); }
 .blokza .cover { background-color: var(--cover-blokza); }
 .cover img { width: auto; height: auto; max-width: calc(100% - 20px); max-height: calc(100% - 18px); min-width: 0; min-height: 0; object-fit: contain; border-radius: 5px; box-shadow: 0 6px 19px var(--shadow); transition: transform .23s ease, box-shadow .23s ease; }
